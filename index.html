@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ali Cent (sosal123tyu1) | Backend, Rust & AI Systems Engineer</title>
-  <meta name="description" content="Portfolio of Ali Cent — Rust, TypeScript, Backend & AI MCP Tools Engineer.">
+  <title>Ali Cent // Backend, Rust & AI Systems Engineer</title>
+  <meta name="description" content="Portfolio of Ali Cent (sosal123tyu1) — Rust, TypeScript, Backend Microservices & AI MCP Tools Engineer.">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,11 +23,24 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            background: '#090a0f',
-            surface: '#11131c',
-            'surface-border': '#1e2235',
+            bg: '#030712',
+            card: '#0b0f19',
+            'card-hover': '#111827',
+            border: '#1f293d',
+            'border-light': '#374151',
             accent: '#6366f1',
-            'accent-glow': 'rgba(99, 102, 241, 0.15)',
+            'accent-cyan': '#06b6d4',
+            'accent-pink': '#ec4899',
+          },
+          animation: {
+            'gradient-x': 'gradient-x 8s ease infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            'gradient-x': {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            }
           }
         }
       }
@@ -38,221 +51,404 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: #1f293d; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+
     body {
-      background-color: #090a0f;
-      color: #e2e8f0;
+      background-color: #030712;
+      color: #f3f4f6;
       background-image: 
-        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.04) 0%, transparent 60%);
       background-attachment: fixed;
     }
-    .glass-card {
-      background: rgba(17, 19, 28, 0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Subtle grid overlay */
+    .grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     }
-    .glass-card:hover {
-      border-color: rgba(99, 102, 241, 0.35);
+
+    /* Spotlight Card Effect */
+    .spotlight-card {
+      position: relative;
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.4), transparent 40%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
     }
-    .glow-tag {
-      background: rgba(99, 102, 241, 0.1);
+
+    .badge-glow {
+      background: rgba(99, 102, 241, 0.08);
       border: 1px solid rgba(99, 102, 241, 0.25);
-      color: #a5b4fc;
+      color: #c7d2fe;
+    }
+
+    /* Terminal window */
+    .term-header {
+      background: rgba(17, 24, 39, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white grid-pattern">
 
-  <!-- Header / Navigation -->
-  <header class="w-full border-b border-surface-border bg-surface/50 backdrop-blur-md sticky top-0 z-50">
+  <!-- Top Announcement / Live Indicator Bar -->
+  <div class="w-full border-b border-border/60 bg-bg/80 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
-        <span class="font-mono text-sm font-semibold tracking-tight text-slate-200">sosal123tyu1 // ali cent</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="https://t.me/zzpapa" target="_blank" class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition flex items-center gap-1.5">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Telegram</span>
+        <a href="#" class="group flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 p-0.5 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition">
+            <div class="w-full h-full bg-bg rounded-[10px] flex items-center justify-center font-mono font-black text-xs text-white">
+              AC
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono text-xs font-bold tracking-tight text-white group-hover:text-indigo-400 transition">sosal123tyu1</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ali Cent • Baku, AZ</span>
+          </div>
         </a>
-        <a href="https://github.com/sosal123tyu1" target="_blank" class="p-2 rounded-lg border border-surface-border hover:bg-surface text-slate-400 hover:text-white transition">
+      </div>
+
+      <!-- Live Clock & Status -->
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-card border border-border text-[11px] font-mono text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="live-clock">UTC+4 --:--:--</span>
+        </div>
+        <a href="https://t.me/zzpapa" target="_blank" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-semibold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 hover:shadow-indigo-600/50">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Let's Talk</span>
+        </a>
+        <a href="https://github.com/sosal123tyu1" target="_blank" class="p-2 rounded-lg border border-border hover:border-slate-500 hover:bg-card text-slate-400 hover:text-white transition" title="GitHub Profile">
           <i data-lucide="github" class="w-4 h-4"></i>
         </a>
       </div>
     </div>
-  </header>
+  </div>
 
-  <!-- Main Container -->
-  <main class="max-w-6xl mx-auto px-6 py-12 flex-1 w-full space-y-12">
+  <!-- Main Hero & Content -->
+  <main class="max-w-6xl mx-auto px-6 py-12 flex-1 w-full space-y-16">
     
     <!-- Hero Section -->
     <section class="space-y-6 pt-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glow-tag text-xs font-mono">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
-        <span>Available for Backend, AI & MCP Tools Engineering</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-glow text-xs font-mono">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+        </span>
+        <span>Open for High-Impact Projects & MCP Development</span>
       </div>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl leading-[1.15]">
-        Building <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">fast systems</span>, MCP tools & intelligent agents.
-      </h1>
-      <p class="text-lg text-slate-400 max-w-2xl font-normal leading-relaxed">
-        Passionate software engineer specializing in Rust, TypeScript, Tokio, Model Context Protocol (MCP), and building robust autonomous pipelines for AI agents.
-      </p>
+
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-4xl sm:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
+          Architecting <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">high-speed</span> backends & AI agent tools.
+        </h1>
+        <p class="text-base sm:text-xl text-slate-400 max-w-2xl font-normal leading-relaxed pt-2">
+          Systems engineer specialized in <strong>Rust</strong>, <strong>TypeScript</strong>, <strong>Model Context Protocol (MCP)</strong>, and crafting resilient data automation pipelines.
+        </p>
+      </div>
+
+      <!-- Quick Command Bar -->
+      <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card border border-border text-slate-300">
+          <span class="text-indigo-400">$</span>
+          <code>npx x-intel-mcp</code>
+          <button onclick="copyCommand('npx x-intel-mcp', this)" class="ml-2 p-1 hover:text-indigo-400 transition" title="Copy command">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="text-slate-400 hidden sm:inline">•</div>
+        <a href="#projects" class="px-4 py-2.5 rounded-xl border border-border hover:border-slate-500 bg-card/50 text-slate-300 hover:text-white transition flex items-center gap-2">
+          <span>Explore Projects</span>
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
     </section>
 
     <!-- Bento Grid Section -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- Featured Project Card: x-intel-mcp (2 Cols) -->
-      <div class="glass-card rounded-2xl p-7 md:col-span-2 relative overflow-hidden flex flex-col justify-between group">
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="glow-tag px-3 py-1 rounded-md text-xs font-mono font-medium flex items-center gap-1.5">
-              <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span>Featured Project</span>
-            </span>
-            <a href="https://github.com/sosal123tyu1/x-intel-mcp" target="_blank" class="text-slate-400 hover:text-indigo-400 transition flex items-center gap-1 text-sm font-mono">
-              <span>View Repo</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+    <section id="projects" class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">Featured Engineering</h2>
+          <p class="text-xs font-mono text-slate-400">Production-ready tools, agents & open-source infrastructure</p>
+        </div>
+        <div class="hidden sm:flex gap-1 p-1 rounded-lg bg-card border border-border text-xs font-mono text-slate-400">
+          <span class="px-2.5 py-1 rounded bg-indigo-600 text-white font-medium">All Projects</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Flagship Hero Card: x-intel-mcp (Spans 2 columns) -->
+        <div class="spotlight-card rounded-2xl p-7 md:col-span-2 flex flex-col justify-between group overflow-hidden">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-medium flex items-center gap-1.5">
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>Flagship Release</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono">
+                  v0.1.0
+                </span>
+              </div>
+              <a href="https://github.com/sosal123tyu1/x-intel-mcp" target="_blank" class="text-slate-400 hover:text-indigo-400 transition flex items-center gap-1 text-xs font-mono">
+                <span>View on GitHub</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-bold text-white group-hover:text-indigo-300 transition">x-intel-mcp</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Zero-fee X/Twitter social intelligence MCP server for AI agents. Enables Claude Desktop, Cursor IDE, and Pi to search public sentiment and track topics without paying for official API keys.
+              </p>
+            </div>
+
+            <!-- Terminal Mockup inside card -->
+            <div class="rounded-xl overflow-hidden border border-border bg-black/70 font-mono text-xs shadow-2xl">
+              <div class="term-header px-4 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <div class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                  <span class="text-[11px] text-slate-400 ml-2">x-intel-mcp // stdio bridge</span>
+                </div>
+                <span class="text-[10px] text-emerald-400">Ready</span>
+              </div>
+              <div class="p-4 text-slate-300 space-y-1.5 overflow-x-auto">
+                <p><span class="text-indigo-400">agent</span> <span class="text-slate-400">callTool</span> <span class="text-amber-300">x_search</span> {"query": "Rust MCP Server", "limit": 5}</p>
+                <p class="text-emerald-400">✓ 5 public dispatches streamed in 240ms (0 API tokens billed)</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-bg border border-border text-slate-300">Model Context Protocol</span>
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-bg border border-border text-slate-300">TypeScript / Bun</span>
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-bg border border-border text-slate-300">Claude & Cursor</span>
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-bg border border-border text-slate-300">Zero Config</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Arsenal Card (Column 3) -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">Tech Arsenal</h3>
+            </div>
+            
+            <div class="space-y-4 font-mono text-xs">
+              <div>
+                <span class="text-slate-400 block mb-1.5">Core Languages</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-indigo-200 font-semibold">Rust</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">TypeScript</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">Python</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">Go</span>
+                </div>
+              </div>
+              <div>
+                <span class="text-slate-400 block mb-1.5">Backend & AI Stack</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-cyan-200 font-semibold">Axum / Tokio</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">MCP SDK</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">FastAPI</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">PostgreSQL</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">Redis</span>
+                  <span class="px-2.5 py-1 rounded bg-bg border border-border text-slate-200">Docker</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-bg/60 border border-border text-[11px] font-mono text-slate-400 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span>Memory-safe, concurrent, typed-first systems.</span>
+          </div>
+        </div>
+
+        <!-- Open Source Ecosystem Matrix (Spans full width or 3 cols) -->
+        <div class="spotlight-card rounded-2xl p-7 md:col-span-3 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="git-merge" class="w-5 h-5 text-indigo-400"></i>
+                <span>Open-Source & Distributed Tools</span>
+              </h3>
+              <p class="text-xs font-mono text-slate-400">Key contributions across multimodal capture, scrapers and client libraries</p>
+            </div>
+            <a href="https://github.com/sosal123tyu1" target="_blank" class="text-xs font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+              <span>All 20+ Repositories</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-indigo-300 transition">x-intel-mcp</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Zero-fee X/Twitter & social intelligence MCP server for Claude Desktop, Cursor IDE, and Pi agents. Allows agents to search live public sentiment and topics without paying $100/mo for official API keys.
-          </p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">MCP Protocol</span>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">TypeScript</span>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">Bun</span>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">Claude / Cursor</span>
-          </div>
-        </div>
-        <div class="mt-6 pt-4 border-t border-surface-border/50 flex items-center justify-between text-xs font-mono text-slate-400">
-          <span>Install: <code class="text-indigo-300">npx x-intel-mcp</code></span>
-          <span>MIT License</span>
-        </div>
-      </div>
 
-      <!-- Quick Bio & Location Card -->
-      <div class="glass-card rounded-2xl p-7 flex flex-col justify-between space-y-6">
-        <div>
-          <h3 class="text-lg font-bold text-white mb-2">About Me</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Based in Baku, AZ. Dedicated to writing minimal, fast, edge-case-safe code. Open-source contributor to AI context tooling and data extraction pipelines.
-          </p>
-        </div>
-        <div class="space-y-3 font-mono text-xs text-slate-400">
-          <div class="flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400"></i>
-            <span>Baku, Azerbaijan (UTC+4)</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            <span>Clean Architecture & TDD First</span>
-          </div>
-        </div>
-      </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <a href="https://github.com/sosal123tyu1/screenpipe" target="_blank" class="p-4 rounded-xl bg-bg/50 border border-border hover:border-indigo-500/40 hover:bg-card transition group">
+              <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1.5">
+                <span>screenpipe</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300"></i>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">24/7 Local AI multimodal audio & screen capture pipeline.</p>
+              <div class="flex gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">Rust</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">Tokio</span>
+              </div>
+            </a>
 
-      <!-- Tech Stack Bento Card -->
-      <div class="glass-card rounded-2xl p-7 space-y-4">
-        <h3 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="cpu" class="w-5 h-5 text-indigo-400"></i>
-          <span>Tech Stack</span>
-        </h3>
-        <div class="space-y-3 font-mono text-xs">
-          <div>
-            <span class="text-slate-400 block mb-1">Languages</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Rust</span>
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Python</span>
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">TypeScript</span>
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Go</span>
-            </div>
-          </div>
-          <div>
-            <span class="text-slate-400 block mb-1">Frameworks & Tools</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Axum / Tokio</span>
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">FastAPI</span>
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">MCP SDK</span>
-              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Docker</span>
-            </div>
+            <a href="https://github.com/sosal123tyu1/octocrab" target="_blank" class="p-4 rounded-xl bg-bg/50 border border-border hover:border-indigo-500/40 hover:bg-card transition group">
+              <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1.5">
+                <span>octocrab</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300"></i>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">Extensible Rust client for GitHub API with full WASM support.</p>
+              <div class="flex gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">Rust</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">WASM</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/sosal123tyu1/firecrawl" target="_blank" class="p-4 rounded-xl bg-bg/50 border border-border hover:border-indigo-500/40 hover:bg-card transition group">
+              <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1.5">
+                <span>firecrawl</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300"></i>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">Turn web pages and full domains into clean LLM-ready markdown.</p>
+              <div class="flex gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">TypeScript</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">AI/RAG</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/sosal123tyu1/firecrawl-competitor-agent" target="_blank" class="p-4 rounded-xl bg-bg/50 border border-border hover:border-indigo-500/40 hover:bg-card transition group">
+              <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1.5">
+                <span>competitor-agent</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300"></i>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3">Autonomous competitive intelligence radar and synthesis agent.</p>
+              <div class="flex gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">Python</span>
+                <span class="px-1.5 py-0.5 rounded bg-surface border border-border">LLM</span>
+              </div>
+            </a>
+
           </div>
         </div>
-      </div>
 
-      <!-- Screenpipe & Open Source Contributions -->
-      <div class="glass-card rounded-2xl p-7 space-y-4 md:col-span-2">
-        <h3 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="git-branch" class="w-5 h-5 text-purple-400"></i>
-          <span>Open-Source & Ecosystem Contributions</span>
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="https://github.com/sosal123tyu1/screenpipe" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
-            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
-              <span>screenpipe</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-slate-400">24/7 Local AI audio & screen context pipeline (Rust/TS).</p>
-          </a>
-          <a href="https://github.com/sosal123tyu1/octocrab" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
-            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
-              <span>octocrab</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-slate-400">Extensible Rust client for GitHub API with WASM support.</p>
-          </a>
-          <a href="https://github.com/sosal123tyu1/firecrawl" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
-            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
-              <span>firecrawl</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-slate-400">Turn entire websites into clean LLM-ready markdown.</p>
-          </a>
-          <a href="https://github.com/sosal123tyu1/firecrawl-competitor-agent" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
-            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
-              <span>competitor-agent</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-slate-400">Autonomous competitive intelligence radar (Python/AI).</p>
-          </a>
-        </div>
       </div>
-
     </section>
 
-    <!-- Contact & Call to Action -->
-    <section class="glass-card rounded-2xl p-8 sm:p-12 text-center space-y-4">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Let's build something fast together</h2>
-      <p class="text-slate-400 text-sm max-w-xl mx-auto">
-        Looking for custom MCP tools, high-throughput Rust backends, or autonomous AI pipelines? Reach out directly.
-      </p>
-      <div class="pt-4 flex flex-wrap justify-center gap-4 font-mono text-sm">
-        <a href="https://t.me/zzpapa" target="_blank" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition flex items-center gap-2">
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>Telegram @zzpapa</span>
-        </a>
-        <a href="https://github.com/sosal123tyu1" target="_blank" class="px-6 py-3 rounded-xl bg-surface border border-surface-border hover:border-slate-500 text-slate-200 transition flex items-center gap-2">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span>GitHub Profile</span>
-        </a>
+    <!-- Call to Action Banner -->
+    <section class="spotlight-card rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+      <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Ready to scale your next backend or AI agent pipeline?
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Whether you need custom high-throughput microservices, custom MCP tools, or robust data extraction — let's build it clean and fast.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-4 font-mono text-xs sm:text-sm">
+          <a href="https://t.me/zzpapa" target="_blank" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-2 shadow-xl shadow-indigo-600/30 hover:scale-[1.02]">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Direct Telegram // @zzpapa</span>
+          </a>
+          <a href="https://github.com/sosal123tyu1" target="_blank" class="px-6 py-3.5 rounded-xl bg-card border border-border hover:border-slate-400 text-slate-200 transition flex items-center gap-2 hover:scale-[1.02]">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>GitHub Profile</span>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-surface-border py-8 text-center text-xs font-mono text-slate-400">
+  <footer class="border-t border-border/60 py-8 text-center text-xs font-mono text-slate-400 bg-bg/80">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span>© 2026 Ali Cent (sosal123tyu1). All rights reserved.</span>
-      <span>Engineered with Tailwind CSS & Lucide</span>
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>Ali Cent (sosal123tyu1) • Baku, AZ</span>
+      </div>
+      <div class="text-slate-400">
+        Engineered with Tailwind, Lucide & Vanilla JS Spotlight
+      </div>
     </div>
   </footer>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 font-mono text-xs px-4 py-2.5 rounded-xl bg-indigo-600 text-white shadow-2xl flex items-center gap-2 border border-indigo-400/30">
+    <i data-lucide="check" class="w-4 h-4"></i>
+    <span id="toast-text">Copied to clipboard!</span>
+  </div>
+
   <script>
     lucide.createIcons();
+
+    // Live Baku Clock (UTC+4)
+    function updateClock() {
+      const now = new Date();
+      const options = { timeZone: 'Asia/Baku', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      const timeString = new Intl.DateTimeFormat('en-GB', options).format(now);
+      const el = document.getElementById('live-clock');
+      if (el) el.innerText = `Baku UTC+4 ${timeString}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Mouse Spotlight Card Effect
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Copy helper
+    function copyCommand(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2500);
+      });
+    }
   </script>
 </body>
 </html>
