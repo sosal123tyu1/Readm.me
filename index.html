@@ -1,844 +1,258 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sosal123tyu1 | Bento Portfolio</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/github-calendar@latest/dist/github-calendar-responsive.css"/>
-  <script src="https://unpkg.com/github-calendar@latest/dist/github-calendar.min.js"></script>
+  <title>Ali Cent (sosal123tyu1) | Backend, Rust & AI Systems Engineer</title>
+  <meta name="description" content="Portfolio of Ali Cent — Rust, TypeScript, Backend & AI MCP Tools Engineer.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            background: '#090a0f',
+            surface: '#11131c',
+            'surface-border': '#1e2235',
+            accent: '#6366f1',
+            'accent-glow': 'rgba(99, 102, 241, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap');
-
-    :root {
-      --bg: #030303;
-      --card-bg: rgba(10, 10, 10, 0.65);
-      --border: rgba(255, 255, 255, 0.05);
-      --border-hover: rgba(255, 255, 255, 0.15);
-      --text: #f5f5f7;
-      --muted: #86868b;
-      --accent-blue: #0066ff;
-      --accent-purple: #8800ff;
-      --accent-green: #00ff66;
-      --font-sans: 'Space Grotesk', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --glow-gradient: radial-gradient(circle at 50% 50%, rgba(0, 102, 255, 0.15), transparent 60%);
+    body {
+      background-color: #090a0f;
+      color: #e2e8f0;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
+      background-attachment: fixed;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body, html {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-
-    /* GRID BACKGROUND CANVAS */
-    #grid-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    /* NAVIGATION GLASSBAR */
-    header {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-      background: rgba(3, 3, 3, 0.5);
-    }
-
-    .nav-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 24px;
-    }
-
-    .logo {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.05em;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo span {
-      color: var(--accent-purple);
-    }
-
-    .lang-bar {
-      display: flex;
-      gap: 6px;
-    }
-
-    .lang-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(10, 10, 10, 0.8);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    .lang-btn:hover {
-      border-color: var(--text);
-      color: var(--text);
-    }
-
-    .lang-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-      font-weight: 700;
-    }
-
-    /* MAIN CONTAINER */
-    .wrap {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-      position: relative;
-    }
-
-    /* BENTO GRID LAYOUT */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    @media (max-width: 850px) {
-      .bento-grid {
-        grid-template-columns: 1fr;
-      }
-      .bento-item {
-        grid-column: span 1 !important;
-      }
-    }
-
-    /* BENTO BOX STYLING */
-    .bento-item {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      overflow: hidden;
+    .glass-card {
+      background: rgba(17, 19, 28, 0.7);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
-    .bento-item:hover {
-      border-color: var(--border-hover);
-    }
-
-    /* RADIAL GRADIENT MOUSE GLOW EFFECT */
-    .bento-item::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(
-        400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
-        rgba(255, 255, 255, 0.05),
-        transparent 50%
-      );
-      z-index: 1;
-      pointer-events: none;
-      border-radius: inherit;
-      transition: opacity 0.5s ease;
-      opacity: 0;
-    }
-
-    .bento-item:hover::before {
-      opacity: 1;
-    }
-
-    .bento-content {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* ITEM 1: PROFILE & BIO */
-    .profile-item {
-      grid-column: span 2;
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-
-    .avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      object-fit: cover;
-      background: var(--bg);
-    }
-
-    .profile-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .profile-handle {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-purple);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .profile-name {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .profile-title {
-      font-size: 15px;
-      font-family: var(--font-mono);
-      color: var(--text);
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    .profile-bio {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-      max-width: 520px;
-    }
-
-    /* ITEM 2: TECH STACK */
-    .stack-item {
-      grid-column: span 1;
-    }
-
-    .stack-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      letter-spacing: 0.1em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stack-title i {
-      color: var(--accent-blue);
-    }
-
-    .stack-category {
-      margin-bottom: 14px;
-    }
-
-    .stack-category:last-child {
-      margin-bottom: 0;
-    }
-
-    .stack-category-name {
-      font-size: 11px;
-      color: var(--text);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-
-    .pill:hover {
-      border-color: var(--text);
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    /* ITEM 3: OPEN SOURCE CONTRIBUTIONS */
-    .contribs-item {
-      grid-column: span 2;
-    }
-
-    .contribs-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 600px) {
-      .contribs-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .contrib-card {
-      background: rgba(255, 255, 255, 0.01);
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      transition: all 0.2s ease;
-    }
-
-    .contrib-card:hover {
-      background: rgba(255, 255, 255, 0.03);
-      border-color: var(--accent-purple);
-      transform: translateX(2px);
-    }
-
-    .contrib-icon {
-      font-size: 18px;
-      color: var(--accent-purple);
-      margin-top: 2px;
-    }
-
-    .contrib-details {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .contrib-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .contrib-name i {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .contrib-desc {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* ITEM 4: STATS & LINKS */
-    .stats-item {
-      grid-column: span 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stat-row:last-child {
-      border-bottom: none;
-    }
-
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .stat-val span {
-      color: var(--accent-green);
-    }
-
-    .telegram-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #0088cc;
-      color: #ffffff;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      font-family: var(--font-mono);
-      width: 100%;
-    }
-
-    .telegram-btn:hover {
-      background: #00a2f3;
-      box-shadow: 0 0 20px rgba(0, 136, 204, 0.4);
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
       transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
     }
-
-    /* ITEM 5: GITHUB LIVE CALENDAR */
-    .calendar-item {
-      grid-column: span 3;
-    }
-
-    /* GITHUB CALENDAR OVERRIDES */
-    .calendar {
-      border: none !important;
-      background: transparent !important;
-    }
-
-    .calendar text {
-      fill: var(--muted) !important;
-      font-family: var(--font-mono) !important;
-      font-size: 9px !important;
-    }
-
-    .calendar rect.ContributionCalendar-day[data-level="0"] { fill: rgba(255, 255, 255, 0.02) !important; }
-    .calendar rect.ContributionCalendar-day[data-level="1"] { fill: #002d14 !important; }
-    .calendar rect.ContributionCalendar-day[data-level="2"] { fill: #005626 !important; }
-    .calendar rect.ContributionCalendar-day[data-level="3"] { fill: #008c3e !important; }
-    .calendar rect.ContributionCalendar-day[data-level="4"] { fill: #00ff66 !important; }
-
-    .calendar rect.day[data-level="0"] { fill: rgba(255, 255, 255, 0.02) !important; }
-    .calendar rect.day[data-level="1"] { fill: #002d14 !important; }
-    .calendar rect.day[data-level="2"] { fill: #005626 !important; }
-    .calendar rect.day[data-level="3"] { fill: #008c3e !important; }
-    .calendar rect.day[data-level="4"] { fill: #00ff66 !important; }
-
-    .calendar rect {
-      rx: 2px;
-      ry: 2px;
-      stroke: none !important;
-    }
-
-    .contrib-legend {
-      color: var(--muted) !important;
-      font-family: var(--font-mono) !important;
-      font-size: 10px !important;
-    }
-
-    .contrib-column {
-      border-left: 1px solid var(--border) !important;
-      padding: 10px 14px !important;
-    }
-
-    .contrib-column-first {
-      border-left: none !important;
-    }
-
-    .contrib-number {
-      color: var(--accent-green) !important;
-      font-family: var(--font-mono) !important;
-      font-size: 15px !important;
-      font-weight: 700 !important;
-    }
-
-    .contrib-text {
-      color: var(--muted) !important;
-      font-family: var(--font-sans) !important;
-      font-size: 10px !important;
-    }
-
-    /* FOOTER */
-    footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 0;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      margin-top: 32px;
-    }
-
-    footer a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
+    .glow-tag {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
-  <!-- Tech Grid Background -->
-  <canvas id="grid-canvas"></canvas>
-
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        sosal123tyu1<span>.dev</span>
-      </a>
-      <div class="lang-bar">
-        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+  <!-- Header / Navigation -->
+  <header class="w-full border-b border-surface-border bg-surface/50 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
+        <span class="font-mono text-sm font-semibold tracking-tight text-slate-200">sosal123tyu1 // ali cent</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://t.me/zzpapa" target="_blank" class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition flex items-center gap-1.5">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Telegram</span>
+        </a>
+        <a href="https://github.com/sosal123tyu1" target="_blank" class="p-2 rounded-lg border border-surface-border hover:bg-surface text-slate-400 hover:text-white transition">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </a>
       </div>
     </div>
   </header>
 
-  <div class="wrap">
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-6 py-12 flex-1 w-full space-y-12">
     
-    <div class="bento-grid">
+    <!-- Hero Section -->
+    <section class="space-y-6 pt-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glow-tag text-xs font-mono">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+        <span>Available for Backend, AI & MCP Tools Engineering</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl leading-[1.15]">
+        Building <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">fast systems</span>, MCP tools & intelligent agents.
+      </h1>
+      <p class="text-lg text-slate-400 max-w-2xl font-normal leading-relaxed">
+        Passionate software engineer specializing in Rust, TypeScript, Tokio, Model Context Protocol (MCP), and building robust autonomous pipelines for AI agents.
+      </p>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
       
-      <!-- Box 1: Profile & Bio -->
-      <div class="bento-item profile-item">
-        <div class="bento-content">
-          <div class="profile-header">
-            <img src="https://avatars.githubusercontent.com/u/277419120?v=4" class="avatar" alt="sosal123tyu1">
-            <div class="profile-meta">
-              <span class="profile-handle">@sosal123tyu1</span>
-              <h1 class="profile-name">sosal123tyu1</h1>
-              <div class="profile-title" id="profile-title">Python & Rust Developer / AI Engineer</div>
-            </div>
+      <!-- Featured Project Card: x-intel-mcp (2 Cols) -->
+      <div class="glass-card rounded-2xl p-7 md:col-span-2 relative overflow-hidden flex flex-col justify-between group">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="glow-tag px-3 py-1 rounded-md text-xs font-mono font-medium flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Featured Project</span>
+            </span>
+            <a href="https://github.com/sosal123tyu1/x-intel-mcp" target="_blank" class="text-slate-400 hover:text-indigo-400 transition flex items-center gap-1 text-sm font-mono">
+              <span>View Repo</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
           </div>
-          <p class="profile-bio" id="profile-bio">Loading...</p>
+          <h3 class="text-2xl font-bold text-white group-hover:text-indigo-300 transition">x-intel-mcp</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Zero-fee X/Twitter & social intelligence MCP server for Claude Desktop, Cursor IDE, and Pi agents. Allows agents to search live public sentiment and topics without paying $100/mo for official API keys.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">MCP Protocol</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">TypeScript</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">Bun</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-surface-border text-slate-300">Claude / Cursor</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-surface-border/50 flex items-center justify-between text-xs font-mono text-slate-400">
+          <span>Install: <code class="text-indigo-300">npx x-intel-mcp</code></span>
+          <span>MIT License</span>
         </div>
       </div>
 
-      <!-- Box 2: Tech Stack -->
-      <div class="bento-item stack-item">
-        <div class="bento-content">
-          <div class="stack-title">
-            <i class="ti ti-tool"></i> <span id="lbl-stack">// stack</span>
-          </div>
-          <div class="stack-category">
-            <div class="stack-category-name" id="lbl-langs">Languages</div>
-            <div class="pills">
-              <span class="pill">Rust</span>
-              <span class="pill">Python</span>
-              <span class="pill">TypeScript</span>
-              <span class="pill">C++</span>
-            </div>
-          </div>
-          <div class="stack-category">
-            <div class="stack-category-name" id="lbl-ai">AI & Web Scraping</div>
-            <div class="pills">
-              <span class="pill">OpenAI API</span>
-              <span class="pill">Firecrawl</span>
-              <span class="pill">AI Agents</span>
-            </div>
-          </div>
-          <div class="stack-category">
-            <div class="stack-category-name" id="lbl-tools">Infrastructure</div>
-            <div class="pills">
-              <span class="pill">Docker</span>
-              <span class="pill">PostgreSQL</span>
-              <span class="pill">Redis</span>
-            </div>
-          </div>
+      <!-- Quick Bio & Location Card -->
+      <div class="glass-card rounded-2xl p-7 flex flex-col justify-between space-y-6">
+        <div>
+          <h3 class="text-lg font-bold text-white mb-2">About Me</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Based in Baku, AZ. Dedicated to writing minimal, fast, edge-case-safe code. Open-source contributor to AI context tooling and data extraction pipelines.
+          </p>
         </div>
-      </div>
-
-      <!-- Box 3: Open Source Contributions -->
-      <div class="bento-item contribs-item">
-        <div class="bento-content">
-          <div class="stack-title">
-            <i class="ti ti-brand-open-source" style="color:var(--accent-purple)"></i> <span id="lbl-projects">// open source contributions</span>
+        <div class="space-y-3 font-mono text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400"></i>
+            <span>Baku, Azerbaijan (UTC+4)</span>
           </div>
-          <div class="contribs-list" id="contribs-list">
-            <!-- Populated by JS -->
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span>Clean Architecture & TDD First</span>
           </div>
         </div>
       </div>
 
-      <!-- Box 4: Stats & Contact -->
-      <div class="bento-item stats-item">
-        <div class="bento-content">
-          <div class="stack-title">
-            <i class="ti ti-chart-bar" style="color:var(--accent-green)"></i> <span id="lbl-stats">// info & stats</span>
-          </div>
-          <div style="width: 100%; margin-bottom: 20px;">
-            <div class="stat-row">
-              <span class="stat-lbl" id="lbl-stat1">Repositories</span>
-              <span class="stat-val">11</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-lbl" id="lbl-stat2">Location</span>
-              <span class="stat-val">Baku, <span>AZ</span></span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-lbl" id="lbl-stat3">Forks Contributed</span>
-              <span class="stat-val">5</span>
+      <!-- Tech Stack Bento Card -->
+      <div class="glass-card rounded-2xl p-7 space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="cpu" class="w-5 h-5 text-indigo-400"></i>
+          <span>Tech Stack</span>
+        </h3>
+        <div class="space-y-3 font-mono text-xs">
+          <div>
+            <span class="text-slate-400 block mb-1">Languages</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Rust</span>
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Python</span>
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">TypeScript</span>
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Go</span>
             </div>
           </div>
-          <a href="https://t.me/zzpapa" target="_blank" class="telegram-btn">
-            <i class="ti ti-brand-telegram"></i> Telegram
+          <div>
+            <span class="text-slate-400 block mb-1">Frameworks & Tools</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Axum / Tokio</span>
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">FastAPI</span>
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">MCP SDK</span>
+              <span class="px-2 py-0.5 rounded bg-surface border border-surface-border text-slate-200">Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenpipe & Open Source Contributions -->
+      <div class="glass-card rounded-2xl p-7 space-y-4 md:col-span-2">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="git-branch" class="w-5 h-5 text-purple-400"></i>
+          <span>Open-Source & Ecosystem Contributions</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="https://github.com/sosal123tyu1/screenpipe" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
+            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
+              <span>screenpipe</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+            <p class="text-xs text-slate-400">24/7 Local AI audio & screen context pipeline (Rust/TS).</p>
+          </a>
+          <a href="https://github.com/sosal123tyu1/octocrab" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
+            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
+              <span>octocrab</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+            <p class="text-xs text-slate-400">Extensible Rust client for GitHub API with WASM support.</p>
+          </a>
+          <a href="https://github.com/sosal123tyu1/firecrawl" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
+            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
+              <span>firecrawl</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+            <p class="text-xs text-slate-400">Turn entire websites into clean LLM-ready markdown.</p>
+          </a>
+          <a href="https://github.com/sosal123tyu1/firecrawl-competitor-agent" target="_blank" class="p-4 rounded-xl bg-surface/50 border border-surface-border hover:border-indigo-500/50 transition group">
+            <div class="flex items-center justify-between font-bold text-sm text-slate-200 group-hover:text-indigo-300 mb-1">
+              <span>competitor-agent</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+            <p class="text-xs text-slate-400">Autonomous competitive intelligence radar (Python/AI).</p>
           </a>
         </div>
       </div>
 
-      <!-- Box 5: Live Activity Calendar -->
-      <div class="bento-item calendar-item">
-        <div class="bento-content">
-          <div class="stack-title" style="margin-bottom: 20px;">
-            <i class="ti ti-calendar-event"></i> <span id="lbl-activity">// live activity calendar</span>
-          </div>
-          <div class="calendar" id="calendar">
-            Loading contribution graph...
-          </div>
-        </div>
+    </section>
+
+    <!-- Contact & Call to Action -->
+    <section class="glass-card rounded-2xl p-8 sm:p-12 text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white">Let's build something fast together</h2>
+      <p class="text-slate-400 text-sm max-w-xl mx-auto">
+        Looking for custom MCP tools, high-throughput Rust backends, or autonomous AI pipelines? Reach out directly.
+      </p>
+      <div class="pt-4 flex flex-wrap justify-center gap-4 font-mono text-sm">
+        <a href="https://t.me/zzpapa" target="_blank" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition flex items-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Telegram @zzpapa</span>
+        </a>
+        <a href="https://github.com/sosal123tyu1" target="_blank" class="px-6 py-3 rounded-xl bg-surface border border-surface-border hover:border-slate-500 text-slate-200 transition flex items-center gap-2">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>GitHub Profile</span>
+        </a>
       </div>
+    </section>
 
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-surface-border py-8 text-center text-xs font-mono text-slate-400">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>© 2026 Ali Cent (sosal123tyu1). All rights reserved.</span>
+      <span>Engineered with Tailwind CSS & Lucide</span>
     </div>
-
-    <!-- Footer -->
-    <footer>
-      <span id="footer-quote">// motto: Automation is not laziness. It's leverage.</span>
-      <span>© 2026. Baku, Azerbaijan.</span>
-    </footer>
-
-  </div>
+  </footer>
 
   <script>
-    // Translation data
-    const T = {
-      en: {
-        title: "Python & Rust Developer / AI Engineer",
-        bio: "Dedicated open-source developer specializing in Rust backends, Python automation pipelines, and AI agent execution. Actively contributing to telemetry systems, scraping platforms, and developer utility toolchains.",
-        lblStack: "// stack",
-        lblLangs: "Languages",
-        lblAi: "AI & Web Scraping",
-        lblTools: "Infrastructure",
-        lblProjects: "// open source contributions",
-        lblStats: "// info & stats",
-        lblStat1: "Repositories",
-        lblStat2: "Location",
-        lblStat3: "Forks Contributed",
-        lblActivity: "// live activity calendar",
-        footerQuote: "// motto: Automation is not laziness. It's leverage.",
-        projs: [
-          { icon: "ti-video", name: "screenpipe", desc: "YC (S26) | Local context recorder (Rust/TypeScript). Contributed core integrations.", url: "https://github.com/sosal123tyu1/screenpipe" },
-          { icon: "ti-brand-rust", name: "octocrab", desc: "Standard Rust GitHub API client. Ported browser WebAssembly compatibility.", url: "https://github.com/sosal123tyu1/octocrab" },
-          { icon: "ti-flame", name: "firecrawl", desc: "API transforming websites to LLM-ready markdown. Optimized scrapers.", url: "https://github.com/sosal123tyu1/firecrawl" },
-          { icon: "ti-circuit-board", name: "circuit-json", desc: "Part of tscircuit project. Schematic parser translating drawings to LLM-prompts.", url: "https://github.com/sosal123tyu1/circuit-json-to-readable-netlist" }
-        ]
-      },
-      ru: {
-        title: "Python & Rust Разработчик / ИИ-Инженер",
-        bio: "Опенсорс-разработчик. Специализируюсь на бэкенд-архитектурах на Rust, автоматизации процессов на Python и интеграции систем автономных ИИ-агентов. Оптимизирую парсинг данных, телеметрию и утилиты.",
-        lblStack: "// стек",
-        lblLangs: "Языки",
-        lblAi: "ИИ и Веб-парсинг",
-        lblTools: "Инфраструктура",
-        lblProjects: "// вклад в open source",
-        lblStats: "// информация и статистика",
-        lblStat1: "Репозитории",
-        lblStat2: "Локация",
-        lblStat3: "Совместные форки",
-        lblActivity: "// календарь активности",
-        footerQuote: "// девиз: Автоматизация — это не лень. Это рычаг.",
-        projs: [
-          { icon: "ti-video", name: "screenpipe", desc: "YC (S26) | Запись локального контекста на Rust/TS. Доработка системных интеграций.", url: "https://github.com/sosal123tyu1/screenpipe" },
-          { icon: "ti-brand-rust", name: "octocrab", desc: "Клиент API GitHub на Rust. Адаптировал вызовы под браузерный WebAssembly.", url: "https://github.com/sosal123tyu1/octocrab" },
-          { icon: "ti-flame", name: "firecrawl", desc: "API парсинга сайтов в Markdown для LLM. Оптимизировал скорость обхода сайтов.", url: "https://github.com/sosal123tyu1/firecrawl" },
-          { icon: "ti-circuit-board", name: "circuit-json", desc: "Часть tscircuit. Конвертер электронных схем в текст для промптов нейросетей.", url: "https://github.com/sosal123tyu1/circuit-json-to-readable-netlist" }
-        ]
-      }
-    };
-
-    let currentLang = 'en';
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
-      
-      const t = T[lang];
-      document.getElementById('profile-title').textContent = t.title;
-      document.getElementById('profile-bio').textContent = t.bio;
-      document.getElementById('lbl-stack').textContent = t.lblStack;
-      document.getElementById('lbl-langs').textContent = t.lblLangs;
-      document.getElementById('lbl-ai').textContent = t.lblAi;
-      document.getElementById('lbl-tools').textContent = t.lblTools;
-      document.getElementById('lbl-projects').textContent = t.lblProjects;
-      document.getElementById('lbl-stats').textContent = t.lblStats;
-      document.getElementById('lbl-stat1').textContent = t.lblStat1;
-      document.getElementById('lbl-stat2').innerHTML = `${t.lblStat2}`;
-      document.getElementById('lbl-stat3').textContent = t.lblStat3;
-      document.getElementById('lbl-activity').textContent = t.lblActivity;
-      document.getElementById('footer-quote').textContent = t.footerQuote;
-
-      // Render projects
-      const list = document.getElementById('contribs-list');
-      list.innerHTML = '';
-      t.projs.forEach(p => {
-        list.innerHTML += `
-          <a href="${p.url}" class="contrib-card" target="_blank">
-            <div class="contrib-icon"><i class="ti ${p.icon}"></i></div>
-            <div class="contrib-details">
-              <div class="contrib-name">${p.name} <i class="ti ti-arrow-up-right"></i></div>
-              <div class="contrib-desc">${p.desc}</div>
-            </div>
-          </a>`;
-      });
-    }
-
-    // Bento Grid Mouse Glow Effect
-    function initBentoGlow() {
-      const items = document.querySelectorAll('.bento-item');
-      items.forEach(item => {
-        item.addEventListener('mousemove', e => {
-          const rect = item.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          item.style.setProperty('--mouse-x', `${x}px`);
-          item.style.setProperty('--mouse-y', `${y}px`);
-        });
-      });
-    }
-
-    // Tech Grid Background Animation
-    function initGridCanvas() {
-      const canvas = document.getElementById('grid-canvas');
-      const ctx = canvas.getContext('2d');
-      
-      let w = window.innerWidth;
-      let h = window.innerHeight;
-      canvas.width = w;
-      canvas.height = h;
-
-      window.addEventListener('resize', () => {
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w;
-        canvas.height = h;
-      });
-
-      let mouse = { x: -1000, y: -1000 };
-      window.addEventListener('mousemove', e => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-
-      const cellSize = 50;
-
-      function draw() {
-        ctx.fillStyle = '#030303';
-        ctx.fillRect(0, 0, w, h);
-
-        // Draw fine grid lines
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
-        ctx.lineWidth = 1;
-
-        ctx.beginPath();
-        for (let x = 0; x < w; x += cellSize) {
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
-        }
-        for (let y = 0; y < h; y += cellSize) {
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-        }
-        ctx.stroke();
-
-        // Mouse hover radial light glow highlight
-        const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 250);
-        grad.addColorStop(0, 'rgba(136, 0, 255, 0.05)');
-        grad.addColorStop(0.5, 'rgba(0, 102, 255, 0.015)');
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Draw glowing grid dots near the cursor
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-        for (let x = 0; x < w; x += cellSize) {
-          for (let y = 0; y < h; y += cellSize) {
-            const dx = x - mouse.x;
-            const dy = y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            
-            if (dist < 180) {
-              const alpha = (180 - dist) / 180 * 0.45;
-              ctx.fillStyle = `rgba(136, 0, 255, ${alpha})`;
-              ctx.beginPath();
-              ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        }
-
-        requestAnimationFrame(draw);
-      }
-      draw();
-    }
-
-    // Initialize Pages
-    document.addEventListener('DOMContentLoaded', () => {
-      initGridCanvas();
-      initBentoGlow();
-      setLang('en');
-      
-      try {
-        GitHubCalendar("#calendar", "sosal123tyu1", {
-          responsive: true,
-          tooltips: true
-        });
-      } catch (err) {
-        console.error("GitHubCalendar failed:", err);
-      }
-    });
+    lucide.createIcons();
   </script>
 </body>
 </html>
